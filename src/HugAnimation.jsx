@@ -16,9 +16,10 @@ import { useEffect, useState } from 'react'
 ================================================================== */
 
 // How long after the page loads before the embrace begins (ms).
-// (Set to 0 for immediate. See the note at the very bottom of this
-//  file if you'd rather trigger the hug from the button instead.)
-const AUTO_DELAY_MS = 2500
+// Set to 0 for immediate, or raise it for a longer pause before the
+// arms sweep in. (See the note at the very bottom of this file if you'd
+// rather trigger the hug from the button instead.)
+const AUTO_DELAY_MS = 400
 
 // The two arms. Each is a soft crescent — semi-transparent so it stays
 // gentle; the blur softens the rest. Any CSS colour works.
