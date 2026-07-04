@@ -7,7 +7,7 @@ import HugAnimation from './HugAnimation.jsx'
 ================================================================== */
 
 // The one sincere line at the top.
-const OPENING_LINE = "Hey Shuttu.... 🤍"
+const OPENING_LINE = "Hey Pathuuuu.... 🤍"
 
 // The quiet, steady line underneath.
 const QUIET_LINE = "Veshmikandaa ttoo 🌚🌙"
