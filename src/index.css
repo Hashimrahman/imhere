@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   I'M HERE — global styles
+
+   Almost everything is Tailwind utility classes over in App.jsx.
+   The only custom CSS that lives here is the handful of slow, gentle
+   animations (the drifting background, the breathing orb, the
+   floating particles) — kept in one place so they're easy to tweak.
+
+   Want it calmer / slower? Increase the duration seconds below.
+------------------------------------------------------------------ */
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: #0d0c1d; /* fallback behind the animated gradient */
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Slow, drifting gradient background ------------------------------- */
+.calm-bg {
+  background: linear-gradient(
+    135deg,
+    #0d0c1d 0%,
+    #171633 25%,
+    #241f47 50%,
+    #1b2a4a 75%,
+    #121130 100%
+  );
+  background-size: 300% 300%;
+  animation: driftGradient 34s ease-in-out infinite;
+}
+
+@keyframes driftGradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Floating light particles (released on button press) -------------- */
+@keyframes floatUp {
+  0% {
+    transform: translate(0, 0) scale(0.5);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate(var(--drift, 0), -150px) scale(1);
+    opacity: 0;
+  }
+}
+
+.particle {
+  animation: floatUp 3.8s ease-out forwards;
+}
+
+/* Gentle rise-in for text and the card ----------------------------- */
+@keyframes softRise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.soft-rise {
+  animation: softRise 1.3s ease-out both;
+}
+
+/* Respect people who prefer reduced motion ------------------------- */
+/* We quiet the background drift, particles and fades here; the hug's
+   own reduced-motion handling lives inside HugAnimation.jsx. */
+@media (prefers-reduced-motion: reduce) {
+  .calm-bg {
+    animation: none;
+  }
+  .particle,
+  .soft-rise {
+    animation: none;
+  }
+}
